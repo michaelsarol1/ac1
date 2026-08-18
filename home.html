@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Michael Shoes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a href="home.html" class="brand">
+                <span class="brand__icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="18" height="18" fill="none">
+                        <path d="M6 22c0-5 4-9 10-12 6 3 10 7 10 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M8 22h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                Michael Shoes
+            </a>
+
+            <nav class="nav" aria-label="Main">
+                <a href="home.html" class="nav__link nav__link--active">Home</a>
+                <a href="#" class="nav__link">Shop</a>
+                <a href="#" class="nav__link">Collections</a>
+                <a href="#" class="nav__link">About</a>
+            </nav>
+
+            <div class="header__actions">
+                <span class="user-greeting">Hi, <strong id="userName">Guest</strong></span>
+                <button class="btn-logout" id="logoutBtn" type="button">Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero__content">
+                <p class="hero__eyebrow">Welcome back</p>
+                <h1 class="hero__title">Find Your<br>Perfect Pair</h1>
+                <p class="hero__text">Explore the latest drops in sneakers, boots, and everyday essentials — all curated for style and comfort.</p>
+                <div class="hero__actions">
+                    <a href="#" class="btn btn--primary">Shop New Arrivals</a>
+                    <a href="#" class="btn btn--outline">Browse Collections</a>
+                </div>
+            </div>
+            <div class="hero__visual" aria-hidden="true">
+                <div class="shoe-card shoe-card--1">
+                    <div class="shoe-card__shape"></div>
+                    <span>Runner Pro</span>
+                </div>
+                <div class="shoe-card shoe-card--2">
+                    <div class="shoe-card__shape"></div>
+                    <span>Classic Loafer</span>
+                </div>
+                <div class="shoe-card shoe-card--3">
+                    <div class="shoe-card__shape"></div>
+                    <span>Urban Boot</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured">
+            <div class="section-head">
+                <h2>Featured Picks</h2>
+                <p>Top styles handpicked for you</p>
+            </div>
+
+            <div class="product-grid">
+                <article class="product">
+                    <div class="product__image product__image--1"></div>
+                    <div class="product__info">
+                        <h3>Air Stride</h3>
+                        <p>Lightweight running shoe</p>
+                        <span class="product__price">$129</span>
+                    </div>
+                </article>
+                <article class="product">
+                    <div class="product__image product__image--2"></div>
+                    <div class="product__info">
+                        <h3>Heritage Oxford</h3>
+                        <p>Hand-stitched leather</p>
+                        <span class="product__price">$189</span>
+                    </div>
+                </article>
+                <article class="product">
+                    <div class="product__image product__image--3"></div>
+                    <div class="product__info">
+                        <h3>Trail Master</h3>
+                        <p>All-terrain boot</p>
+                        <span class="product__price">$159</span>
+                    </div>
+                </article>
+                <article class="product">
+                    <div class="product__image product__image--4"></div>
+                    <div class="product__info">
+                        <h3>City Slip-On</h3>
+                        <p>Everyday comfort</p>
+                        <span class="product__price">$99</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <strong>500+</strong>
+                <span>Styles Available</span>
+            </div>
+            <div class="stat">
+                <strong>50K+</strong>
+                <span>Happy Customers</span>
+            </div>
+            <div class="stat">
+                <strong>Free</strong>
+                <span>Shipping Over $75</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Michael Shoes. All rights reserved.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script>
+        const session = requireAuth();
+        if (session) {
+            document.getElementById('userName').textContent = session.name;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+    </script>
+</body>
+
+</html>
